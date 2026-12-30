@@ -1,0 +1,398 @@
+
+Utummy
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎁 Merry Christmas & Happy New Year</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(140deg, #062c20, #104534, #1b6b4c);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            overflow-x: hidden;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -12%;
+            color: #ffffff;
+            font-size: 22px;
+            animation: fall 7s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -12%;
+                left: var(--left);
+            }
+            100% {
+                top: 115%;
+                left: var(--left);
+            }
+        }
+
+        .gift-screen {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gift-box {
+            width: min(85vw, 340px);
+            height: min(85vw, 340px);
+            background-color: #c8102e;
+            border: 7px solid #ffd700;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 45px rgba(200, 16, 46, 0.7);
+            transition: transform 0.45s ease;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.09);
+        }
+
+        .gift-text {
+            color: #fff;
+            text-align: center;
+            font-size: clamp(24px, 6vw, 28px);
+            font-weight: bold;
+            text-shadow: 0 0 14px gold;
+            padding: 22px;
+        }
+
+        .hint {
+            margin-top: 25px;
+            color: #ffe98a;
+            font-size: 18px;
+        }
+
+        .content {
+            display: none;
+            max-width: 1100px;
+            margin-top: 45px;
+            z-index: 2;
+        }
+
+        h2 {
+            color: #ffd700;
+            text-align: center;
+            font-size: clamp(28px, 6vw, 38px);
+            text-shadow: 0 0 18px gold;
+            margin-bottom: 25px;
+        }
+
+        .music-control {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .music-control button {
+            padding: 12px 28px;
+            border: none;
+            background: #ffd700;
+            color: #062c20;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 20px;
+            margin-bottom: 45px;
+        }
+
+        .img-container {
+            position: relative;
+            cursor: pointer;
+            border-radius: 18px;
+            border: 4px solid #ffd700;
+            box-shadow: 0 0 24px rgba(255, 215, 0, 0.48);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .img-container:hover {
+            transform: translateY(-8px);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .final-message {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ffd700;
+            border-radius: 22px;
+            padding: 35px;
+            text-align: center;
+            font-size: 20px;
+            line-height: 1.8;
+            color: #fff;
+        }
+
+        .overlay-message {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.88);
+            z-index: 10;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .message-box {
+            background: #ffffff;
+            max-width: 650px;
+            padding: 35px;
+            border-radius: 22px;
+            text-align: center;
+            font-size: 20px;
+            line-height: 1.8;
+        }
+
+        .message-actions {
+            margin-top: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .close-btn,
+        .read-btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .close-btn {
+            background: #c8102e;
+            color: white;
+        }
+
+        .read-btn {
+            background: #ffd700;
+            color: #062c20;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SNOWFLAKES -->
+    <script>
+        for(let i=0; i<45; i++){
+            let snow = document.createElement('div');
+            snow.classList.add('snowflake');
+            snow.innerText = '❄';
+            snow.style.setProperty('--left', Math.random()*100 + '%');
+            snow.style.animationDuration = (Math.random()*5 + 4) + 's';
+            document.body.appendChild(snow);
+        }
+    </script>
+
+    <div class="gift-screen" id="giftScreen">
+        <div class="gift-box" id="gift">
+            <div class="gift-text">
+                🎁 Merry Christmas &<br>Happy New Year, Everyone! 🎁
+            </div>
+        </div>
+        <div class="hint">Tap the gift to open ✨</div>
+    </div>
+
+    <div class="content" id="content">
+        <h2>✨ Our Precious Memories ✨</h2>
+
+        <div class="music-control">
+            <button id="toggleMusicBtn">🔊 Play Music</button>
+        </div>
+
+        <div class="image-grid">
+            <div class="img-container" onclick="showMessage(1)">
+                <img src="photo1.jfif" alt="Memory 1">
+            </div>
+            <div class="img-container" onclick="showMessage(2)">
+                <img src="photos2.jfif" alt="Memory 2">
+            </div>
+            <div class="img-container" onclick="showMessage(3)">
+                <img src="photos3.jfif" alt="Memory 3">
+            </div>
+            <div class="img-container" onclick="showMessage(4)">
+                <img src="photos4.jfif" alt="Memory 4">
+            </div>
+            <div class="img-container" onclick="showMessage(5)">
+                <img src="photos5.jfif" alt="Memory 5">
+            </div>
+        </div>
+
+        <div class="final-message">
+            <h2>Happy New Year, Everyone! 🎉</h2>
+            <br>
+            Welcome to another year! May this new beginning fill all of our hearts with hope, love, peace, and endless blessings. Let us choose to stay positive even when things get hard. Let us keep believing in ourselves, keep dreaming, and keep loving one another.
+
+            Thank you for being part of my story. I am so grateful for our laughter, our memories, and this beautiful friendship. Here’s to more moments together, more growth, and more happiness.
+
+            I love you all! 🥰
+        </div>
+    </div>
+
+    <!-- MESSAGE POPUP -->
+    <div class="overlay-message" id="overlay">
+        <div class="message-box">
+            <p id="msgText"></p>
+            <div class="message-actions">
+                <button class="read-btn" id="readBtn">🔊 Read Again</button>
+                <button class="close-btn" onclick="closeMessage()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ONE BACKGROUND MUSIC -->
+    <!-- Palitan ang our-music.mp3 ng eksaktong pangalan ng file mo -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="our-music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    
+
+    <script>
+        const giftScreen = document.getElementById('giftScreen');
+        const gift = document.getElementById('gift');
+        const content = document.getElementById('content');
+        const music = document.getElementById('bgMusic');
+        const overlay = document.getElementById('overlay');
+        const msgText = document.getElementById('msgText');
+        const toggleMusicBtn = document.getElementById('toggleMusicBtn');
+        const readBtn = document.getElementById('readBtn');
+
+        const messages = [
+            "To my dearest classmates, thank you for turning ordinary school days into something special. Every laugh, every group work, and every tiring day became lighter because I had all of you beside me. No matter what the future brings, I will always be grateful for the friendship we built.",
+
+            "Being with you all was truly a gift. You made even the hardest days bearable with your smiles and kindness. I may forget some lessons, but I will never forget the memories and the love we shared as classmates.",
+
+            "To my barkada, you are proof that good people still exist. Thank you for accepting me, for listening, and for staying. I hope we keep choosing kindness, keep believing in ourselves, and keep making beautiful memories together.",
+
+            "This year was not always easy, but it became meaningful because of you. Thank you for the support, the encouragement, and the genuine care. I am so proud of each one of us for still holding on and doing our best.",
+
+            "I never expected that our simple bonding would mean this much to me. Those random conversations, jokes, and moments together are treasures I will carry for a long time. Thank you for making me feel that I belong."
+        ];
+
+        let currentMessage = "";
+
+        async function startMusic() {
+            try {
+                music.volume = 0.55;
+                music.currentTime = 0;
+                await music.play();
+                toggleMusicBtn.innerText = "🔊 Pause Music";
+            } catch (error) {
+                console.log("Music error:", error);
+                toggleMusicBtn.innerText = "🎵 Play Music";
+            }
+        }
+
+        function pauseMusic() {
+            music.pause();
+            toggleMusicBtn.innerText = "🎵 Play Music";
+        }
+
+        gift.addEventListener('click', function () {
+            giftScreen.style.display = 'none';
+            content.style.display = 'block';
+            startMusic();
+        });
+
+        toggleMusicBtn.addEventListener('click', function () {
+            if (music.paused) {
+                startMusic();
+            } else {
+                pauseMusic();
+            }
+        });
+
+        function showMessage(num) {
+            currentMessage = messages[num - 1];
+            msgText.innerText = currentMessage;
+            overlay.style.display = 'flex';
+
+            if (!music.paused) {
+                music.volume = 0.22;
+            }
+
+            speakMessage();
+        }
+
+        function speakMessage() {
+            if (!('speechSynthesis' in window)) {
+                alert("Sorry, your browser cannot read this.");
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+
+            const speech = new SpeechSynthesisUtterance(currentMessage);
+            speech.rate = 0.9;
+            speech.pitch = 1.05;
+
+            speech.onend = function () {
+                if (!music.paused) {
+                    music.volume = 0.55;
+                }
+            };
+
+            window.speechSynthesis.speak(speech);
+        }
+
+        readBtn.addEventListener('click', speakMessage);
+
+        function closeMessage() {
+            overlay.style.display = 'none';
+            window.speechSynthesis.cancel();
+
+            if (!music.paused) {
+                music.volume = 0.55;
+            }
+        }
+
+        music.addEventListener('error', function () {
+            console.log("Audio failed to load.");
+            toggleMusicBtn.innerText = "🎵 Music Unavailable";
+        });
+    </script>
+</body>
+</html>
